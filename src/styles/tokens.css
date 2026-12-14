@@ -1,0 +1,47 @@
+:root {
+  /* Architectural Obsidian Palette */
+  --bg-void: #050608;
+  --bg-charcoal: #0b0d12;
+  --bg-navy: #10141d;
+  --bg-navy-elevated: #161b26;
+  --bg-plate: #080a0e;
+
+  /* The Electric Age Refined Laboratory Palette */
+  --electric-bg: #05070b;
+  --electric-copper: #d1945a;
+  --electric-blue: #6aa1e8;
+  --electric-arc: #9dc5ff;
+
+  /* Editorial Ink Hierarchy */
+  --ink-ivory: #f4efe6;
+  --ink-parchment: #c4bdb0;
+  --ink-silver: #868d9b;
+  --ink-muted: #585f6c;
+
+  /* Restrained Accents */
+  --accent-gold: #d4a96a;
+  --accent-gold-dim: rgba(212, 169, 106, 0.36);
+  --accent-blue: #6aa1e8;
+  --accent-blue-dim: rgba(106, 161, 232, 0.22);
+
+  /* Hairline Architectural Rules */
+  --border-hairline: rgba(244, 239, 230, 0.09);
+  --border-strong: rgba(244, 239, 230, 0.18);
+  --border-gold: rgba(212, 169, 106, 0.32);
+
+  /* Curated Typography System */
+  --font-display: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Proportions */
+  --container-max: 1360px;
+  --editorial-max: 68ch;
+  --nav-height: 64px;
+  --radius-sharp: 0px;
+
+  /* Easing */
+  --ease-cinema: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-museum: cubic-bezier(0.22, 1, 0.36, 1);
+}

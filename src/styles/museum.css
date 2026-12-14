@@ -1,0 +1,774 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-void);
+  color: var(--ink-ivory);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: auto;
+  overflow-x: clip;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 169, 106, 0.52) #06080d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-void);
+  color: var(--ink-ivory);
+  overflow-x: clip;
+  selection-background-color: rgba(212, 169, 106, 0.28);
+}
+
+::selection {
+  background: rgba(212, 169, 106, 0.28);
+  color: var(--ink-ivory);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Museum Layout Containers */
+.museum-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4.5vw, 3.75rem);
+}
+
+.editorial-column {
+  max-width: var(--editorial-max);
+}
+
+/* Typography Hierarchy */
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: var(--accent-gold-dim);
+  display: inline-block;
+}
+
+.display-hero {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.85rem, 6.4vw, 5.8rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  color: var(--ink-ivory);
+  margin: 0;
+}
+
+.display-chapter {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.15rem, 4.1vw, 3.65rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: var(--ink-ivory);
+  margin: 0;
+}
+
+.section-heading {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.65rem, 2.7vw, 2.35rem);
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+  color: var(--ink-ivory);
+  margin: 0 0 1rem;
+}
+
+.editorial-lead {
+  font-family: var(--font-serif);
+  font-size: clamp(1.24rem, 1.85vw, 1.56rem);
+  line-height: 1.48;
+  font-weight: 400;
+  color: var(--ink-parchment);
+  margin: 0;
+}
+
+.editorial-body {
+  font-size: 1.01rem;
+  font-weight: 300;
+  line-height: 1.82;
+  color: var(--ink-parchment);
+  max-width: 66ch;
+}
+
+.editorial-body p {
+  margin: 0 0 1.35rem;
+}
+
+.editorial-body strong {
+  font-weight: 500;
+  color: var(--ink-ivory);
+}
+
+/* Subtle Epistemic Classification Tags */
+.epistemic-badge {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0.24rem 0;
+  border-bottom: 1px solid var(--border-hairline);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.epistemic-badge[data-status='established'] {
+  color: #9ec7ac;
+  border-color: rgba(158, 199, 172, 0.35);
+}
+
+.epistemic-badge[data-status='historical'] {
+  color: var(--accent-gold);
+  border-color: var(--accent-gold-dim);
+}
+
+.epistemic-badge[data-status='hypothesis'] {
+  color: #84b4ee;
+  border-color: rgba(132, 180, 238, 0.35);
+}
+
+.epistemic-badge[data-status='open'] {
+  color: #d9a77e;
+  border-color: rgba(217, 167, 126, 0.35);
+}
+
+/* Architectural Plates & Frames — Borderless Restraint */
+.museum-plate {
+  background: transparent;
+  border: 1px solid var(--border-hairline);
+  border-radius: 0;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  transition: border-color 0.45s var(--ease-cinema), background-color 0.45s var(--ease-cinema);
+}
+
+.museum-plate:hover {
+  border-color: var(--border-gold);
+}
+
+.museum-plate:hover .plate-img {
+  transform: scale(1.022);
+}
+
+.museum-plate .plate-inspect-btn {
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.3s var(--ease-cinema), transform 0.3s var(--ease-cinema);
+}
+
+.museum-plate:hover .plate-inspect-btn,
+.museum-plate:focus-within .plate-inspect-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.plate-caption {
+  padding: 1rem 1.2rem 1.1rem;
+  border-top: 1px solid var(--border-hairline);
+  background: rgba(8, 10, 14, 0.86);
+}
+
+.plate-caption-title {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 400;
+  color: var(--ink-ivory);
+  margin: 0 0 0.2rem;
+}
+
+.plate-caption-meta {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--ink-silver);
+  letter-spacing: 0.06em;
+}
+
+/* Editorial Rule & Dividers */
+.museum-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--border-hairline) 12%,
+    var(--border-gold) 50%,
+    var(--border-hairline) 88%,
+    transparent
+  );
+  border: none;
+  margin: 0;
+}
+
+.hairline-divider {
+  border: none;
+  border-top: 1px solid var(--border-hairline);
+  margin: 0;
+}
+
+/* Interactive Controls — Tactile Instrument Precision */
+.museum-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.8rem 1.55rem;
+  border: 1px solid var(--border-gold);
+  border-radius: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-ivory);
+  background: rgba(212, 169, 106, 0.08);
+  transition: background-color 0.35s var(--ease-cinema), border-color 0.35s var(--ease-cinema),
+    transform 0.35s var(--ease-cinema);
+}
+
+.museum-btn:hover {
+  background: rgba(212, 169, 106, 0.18);
+  border-color: var(--accent-gold);
+  transform: translateY(-1px);
+}
+
+.museum-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.62rem 1.05rem;
+  border: 1px solid var(--border-hairline);
+  border-radius: 0;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-parchment);
+  transition: border-color 0.3s var(--ease-cinema), color 0.3s var(--ease-cinema),
+    background-color 0.3s var(--ease-cinema);
+}
+
+.museum-btn-ghost:hover,
+.museum-btn-ghost[data-active='true'] {
+  border-color: var(--accent-gold);
+  color: var(--ink-ivory);
+  background: rgba(212, 169, 106, 0.09);
+}
+
+.instrument-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    rgba(212, 169, 106, 0.88) 0%,
+    rgba(212, 169, 106, 0.92) var(--slider-pct, 50%),
+    rgba(244, 239, 230, 0.14) var(--slider-pct, 50%),
+    rgba(244, 239, 230, 0.14) 100%
+  );
+  outline: none;
+  cursor: pointer;
+  transition: filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+html[dir='rtl'] .instrument-slider {
+  background: linear-gradient(
+    to left,
+    rgba(212, 169, 106, 0.88) 0%,
+    rgba(212, 169, 106, 0.92) var(--slider-pct, 50%),
+    rgba(244, 239, 230, 0.14) var(--slider-pct, 50%),
+    rgba(244, 239, 230, 0.14) 100%
+  );
+}
+
+.instrument-slider:focus-visible {
+  box-shadow: 0 0 0 3px rgba(212, 169, 106, 0.18);
+}
+
+.instrument-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f7ebd4, var(--accent-gold));
+  border: 2px solid var(--bg-void);
+  box-shadow: 0 0 0 1px var(--accent-gold), 0 0 10px rgba(212, 169, 106, 0.26);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-cinema), box-shadow 0.2s var(--ease-cinema);
+}
+
+.instrument-slider::-webkit-slider-thumb:hover,
+.instrument-slider:active::-webkit-slider-thumb {
+  transform: scale(1.22);
+  box-shadow: 0 0 0 2px var(--accent-gold), 0 0 14px rgba(212, 169, 106, 0.45);
+}
+
+.instrument-slider::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f7ebd4, var(--accent-gold));
+  border: 2px solid var(--bg-void);
+  box-shadow: 0 0 0 1px var(--accent-gold);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-cinema);
+}
+
+/* KaTeX Editorial Equation Presentation */
+.equation-block {
+  padding: 1.6rem 2rem;
+  background: linear-gradient(90deg, rgba(212, 169, 106, 0.04), transparent 75%);
+  border-left: 1px solid var(--accent-gold);
+  margin: 2rem 0;
+  overflow-x: auto;
+}
+
+.equation-block .katex-display {
+  margin: 0.2rem 0;
+}
+
+.katex {
+  color: var(--ink-ivory);
+  font-size: 1.07em;
+}
+
+/* Subtle Page Entry Transition — avoid retaining transform containing block for fixed rails */
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.page-transition-enter {
+  animation: pageFadeIn 0.55s var(--ease-cinema) both;
+}
+
+/* Scrollbar — Observatory Brass & Obsidian Chrome */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #06080d;
+  border-left: 1px solid rgba(244, 239, 230, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(212, 169, 106, 0.45), rgba(106, 161, 232, 0.36));
+  border-radius: 999px;
+  border: 2px solid #06080d;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(212, 169, 106, 0.85), rgba(106, 161, 232, 0.65));
+}
+
+::-webkit-scrollbar-corner {
+  background: #06080d;
+}
+
+/* Slim inner scrollbars for equation blocks & lab chip strips */
+.equation-block::-webkit-scrollbar,
+.lab-scroll-strip::-webkit-scrollbar {
+  height: 4px;
+}
+
+.equation-block::-webkit-scrollbar-track,
+.lab-scroll-strip::-webkit-scrollbar-track {
+  background: rgba(244, 239, 230, 0.04);
+}
+
+.equation-block::-webkit-scrollbar-thumb,
+.lab-scroll-strip::-webkit-scrollbar-thumb {
+  background: rgba(212, 169, 106, 0.42);
+  border-radius: 999px;
+  border: none;
+}
+
+.equation-block,
+.lab-scroll-strip {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 169, 106, 0.42) rgba(244, 239, 230, 0.04);
+}
+
+/* Sticky Chapter Navigation */
+.chapter-anchor-nav {
+  position: sticky;
+  top: var(--nav-height);
+  z-index: 20;
+  background: rgba(5, 6, 8, 0.86);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+/* Editorial Asymmetric Grids */
+.grid-editorial-2 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1.75rem, 3.5vw, 3.75rem);
+}
+
+@media (max-width: 900px) {
+  .grid-editorial-2 {
+    grid-template-columns: 1fr;
+  }
+  .grid-editorial-2 > * {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+/* Archival Plate Treatment */
+.archival-photo {
+  filter: contrast(1.06) brightness(0.94) saturate(0.78);
+}
+
+/* Electric Age Distinct Aesthetic */
+.electric-world {
+  background: radial-gradient(circle at 80% 10%, rgba(106, 161, 232, 0.08), transparent 45%),
+    radial-gradient(circle at 15% 75%, rgba(209, 148, 90, 0.06), transparent 45%),
+    var(--electric-bg);
+}
+
+.electric-world .eyebrow {
+  color: var(--electric-copper);
+}
+
+.electric-world .eyebrow::before {
+  background: rgba(209, 148, 90, 0.45);
+}
+
+/* Skip link — use clip-path instead of left: -9999px so RTL documents never gain negative-X scroll overflow */
+.skip-link {
+  position: fixed;
+  inset-inline-start: 1rem;
+  top: 1rem;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  background: var(--accent-gold);
+  color: var(--bg-void);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  width: auto;
+  height: auto;
+  padding: 0.6rem 1rem;
+  overflow: visible;
+  clip: auto;
+  clip-path: none;
+}
+
+/* Local Editorial Persian Typography: Parastoo (Display/Book) + Mikhak (Modern Sans) */
+@font-face {
+  font-family: 'Parastoo';
+  src: url('/fonts/Parastoo.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Parastoo';
+  src: url('/fonts/Parastoo-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Mikhak';
+  src: url('/fonts/Mikhak-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Mikhak';
+  src: url('/fonts/Mikhak-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Mikhak';
+  src: url('/fonts/Mikhak-Medium.woff2') format('woff2');
+  font-weight: 500 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Bilingual Persian RTL Refinement */
+html[dir='rtl'] body,
+html[dir='rtl'] .editorial-body,
+html[dir='rtl'] .font-mono {
+  font-family: 'Mikhak', 'Vazirmatn', var(--font-sans), sans-serif;
+  letter-spacing: 0 !important;
+}
+
+html[dir='rtl'] .display-hero,
+html[dir='rtl'] .display-chapter,
+html[dir='rtl'] .section-heading,
+html[dir='rtl'] .editorial-lead,
+html[dir='rtl'] .font-display,
+html[dir='rtl'] .font-serif,
+html[dir='rtl'] .plate-caption-title {
+  font-family: 'Parastoo', 'Mikhak', 'Vazirmatn', serif;
+  letter-spacing: 0 !important;
+}
+
+html[dir='rtl'] .display-hero {
+  line-height: 1.28;
+  font-weight: 700;
+}
+
+html[dir='rtl'] .display-chapter,
+html[dir='rtl'] .section-heading {
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+html[dir='rtl'] .eyebrow {
+  font-family: 'Mikhak', 'Vazirmatn', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+html[dir='rtl'] .equation-block {
+  border-left: none;
+  border-right: 1px solid var(--accent-gold);
+  background: linear-gradient(270deg, rgba(212, 169, 106, 0.04), transparent 75%);
+  direction: ltr;
+  text-align: center;
+}
+
+html[dir='rtl'] .katex,
+html[dir='rtl'] [role='math'] {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Submenu dropdown reveal */
+.nav-submenu-panel {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 240px;
+  background: rgba(7, 9, 13, 0.96);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-strong);
+  padding: 0.5rem 0;
+  z-index: 80;
+  animation: pageFadeIn 0.25s var(--ease-cinema) both;
+}
+
+/* ========================================================================= */
+/* SCIENCE LAB WORKBENCH & VERNIER SCROLL ARCHITECTURE                       */
+/* ========================================================================= */
+.science-lab-world {
+  position: relative;
+  background:
+    radial-gradient(circle at 82% 8%, rgba(212, 169, 106, 0.055), transparent 36%),
+    radial-gradient(circle at 14% 48%, rgba(106, 161, 232, 0.05), transparent 40%),
+    var(--bg-void);
+}
+
+.science-lab-world .museum-plate {
+  background: rgba(8, 11, 17, 0.78);
+  border-color: rgba(244, 239, 230, 0.11);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.44);
+}
+
+.science-lab-world .museum-plate > div {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.science-lab-world .museum-plate:hover {
+  border-color: rgba(212, 169, 106, 0.45);
+}
+
+.lab-chamber {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  scroll-margin-top: calc(var(--nav-height) + 5.2rem);
+}
+
+.lab-chamber-plinth {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.5rem;
+  padding: 0 0.1rem 0.75rem;
+  border-bottom: 1px solid rgba(212, 169, 106, 0.24);
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.lab-chamber-plinth::before,
+.lab-chamber-plinth::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  width: 24px;
+  height: 1px;
+  background: var(--accent-gold);
+}
+
+.lab-chamber-plinth::before {
+  inset-inline-start: 0;
+}
+
+.lab-chamber-plinth::after {
+  inset-inline-end: 0;
+}
+
+.lab-chamber-frame {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  .science-lab-world .museum-plate {
+    padding: 1rem !important;
+  }
+}
+
+.lab-chamber-frame::before,
+.lab-chamber-frame::after {
+  content: '';
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  pointer-events: none;
+  z-index: 2;
+  transition: border-color 0.35s var(--ease-cinema);
+}
+
+.lab-chamber-frame::before {
+  top: -1px;
+  inset-inline-start: -1px;
+  border-top: 1px solid rgba(212, 169, 106, 0.65);
+  border-inline-start: 1px solid rgba(212, 169, 106, 0.65);
+}
+
+.lab-chamber-frame::after {
+  bottom: -1px;
+  inset-inline-end: -1px;
+  border-bottom: 1px solid rgba(106, 161, 232, 0.55);
+  border-inline-end: 1px solid rgba(106, 161, 232, 0.55);
+}
+
+.lab-vernier-rail {
+  position: fixed;
+  top: 52%;
+  inset-inline-end: clamp(0.75rem, 1.8vw, 1.65rem);
+  transform: translateY(-50%);
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: center;
+  gap: 0.38rem;
+  padding: 0.75rem 0.6rem;
+  background: rgba(6, 8, 13, 0.78);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(244, 239, 230, 0.08);
+}
+
+@media (max-width: 1240px) {
+  .lab-vernier-rail {
+    display: none;
+  }
+}
+
+.lab-telemetry-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 1px;
+  background: var(--border-hairline);
+  border: 1px solid var(--border-hairline);
+  margin-top: 1.75rem;
+}
+
+.lab-telemetry-cell {
+  background: rgba(8, 10, 15, 0.92);
+  padding: 1rem 1.2rem;
+}
